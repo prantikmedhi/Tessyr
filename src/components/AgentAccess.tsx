@@ -6,7 +6,6 @@ export function AgentAccess({ workspacePath }: AgentAccessProps): React.JSX.Elem
   const config = JSON.stringify({ mcpServers: { tessyr: { command: "npm", args: ["run", "mcp"], cwd: workspacePath } } }, null, 2);
   return <div className="agent-access-layout">
     <section className="panel agent-access-card" aria-labelledby="agent-access-title">
-      <p className="eyebrow">MCP gateway</p>
       <h2 id="agent-access-title">Connect an AI agent safely</h2>
       <p className="authority-summary">Your agent receives a local MCP tool server, not a payment credential. Tessyr validates every tool request against the active grant before it can reach the simulator.</p>
       <ol className="setup-steps">
@@ -19,8 +18,8 @@ export function AgentAccess({ workspacePath }: AgentAccessProps): React.JSX.Elem
       <pre aria-label="MCP client configuration"><code>{config}</code></pre>
     </section>
     <aside className="agent-tool-card" aria-labelledby="agent-tools-title">
-      <p className="eyebrow">Available to the agent</p>
       <h2 id="agent-tools-title">Four narrow tools</h2>
+      <p className="section-subtitle">Everything the agent can reach. No provider credential is among them.</p>
       <dl className="tool-list">
         <div><dt><code>tessyr_whoami</code></dt><dd>Reads the active agent identity and authority cap.</dd></div>
         <div><dt><code>tessyr_payment_create</code></dt><dd>Requests one simulated payment through the policy gateway.</dd></div>

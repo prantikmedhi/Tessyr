@@ -6,7 +6,7 @@ interface MetricCardProps {
 
 export function MetricCard({ label, value, hint }: MetricCardProps): React.JSX.Element {
   return <section className="metric-card" aria-label={label}>
-    <p className="eyebrow">{label}</p>
+    <p className="metric-label">{label}</p>
     <strong>{value}</strong>
     <p>{hint}</p>
   </section>;

@@ -28,7 +28,7 @@ export function ApprovalPanel({ approval, grant, onResolved }: ApprovalPanelProp
     }
   }
   return <aside className="approval-panel" data-testid="approval-queue" aria-labelledby="approval-title">
-    <div className="section-heading"><div><p className="eyebrow">Decision required</p><h2 id="approval-title">Exact action approval</h2></div><StatusBadge status={activeApproval.status} /></div>
+    <div className="section-heading"><div><h2 id="approval-title">Exact action approval</h2><p className="section-subtitle">Bound to one action hash. It cannot be replayed for a different amount or merchant.</p></div><StatusBadge status={activeApproval.status} /></div>
     <p className="approval-sentence">Event Procurement Agent wants to pay <strong>${(action.amount_minor / 100).toFixed(2)}</strong> to <strong>{action.merchant.name}</strong>.</p>
     <dl className="impact-list"><div><dt>Business purpose</dt><dd>{action.reason}</dd></div><div><dt>Why it needs approval</dt><dd>{action.reason_codes[0].replaceAll("_", " ")}</dd></div><div><dt>Authority being exceeded</dt><dd>Grant <span className="mono">{grant.id}</span> permits automatic payments up to ${(grant.auto_allow_cap_minor / 100).toFixed(2)}.</dd></div><div><dt>Expires</dt><dd>{new Date(activeApproval.expires_at).toLocaleString()}</dd></div><div><dt>Action hash</dt><dd className="mono">{action.action_hash.slice(0, 22)}…</dd></div></dl>
     {error && <p className="form-error" role="alert">{error}</p>}

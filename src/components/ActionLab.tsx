@@ -55,8 +55,8 @@ export function ActionLab({ bootstrap, onAction, onReset }: ActionLabProps): Rea
   return <section className="panel action-lab" aria-labelledby="action-lab-title">
     <div className="section-heading">
       <div>
-        <p className="eyebrow">Controlled Action Lab</p>
         <h2 id="action-lab-title">Test a protected payment</h2>
+        <p className="section-subtitle">Submit a request the way an agent would — Tessyr evaluates it before anything runs.</p>
       </div>
       <button className="button button--secondary" type="button" onClick={() => void onReset()} disabled={pending}>Reset demo</button>
     </div>
