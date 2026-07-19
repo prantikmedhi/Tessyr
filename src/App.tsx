@@ -8,6 +8,7 @@ import { ApprovalPanel } from "./components/ApprovalPanel";
 import { MetricCard } from "./components/MetricCard";
 import { ReceiptTimeline } from "./components/ReceiptTimeline";
 import { StatusBadge } from "./components/StatusBadge";
+import { LandingPage } from "./components/LandingPage";
 import type { Action, Approval, Bootstrap, Dashboard, PaymentProviderStatus, Receipt } from "./types";
 
 type View = "overview" | "lab" | "approvals" | "receipts" | "authority" | "integrations" | "agent";
@@ -28,6 +29,19 @@ function apiMessage(error: unknown): string {
 }
 
 export function App(): React.JSX.Element {
+  const [route, setRoute] = useState<"landing" | "console">(() => window.location.hash === "#console" ? "console" : "landing");
+
+  useEffect(() => {
+    const updateRoute = () => setRoute(window.location.hash === "#console" ? "console" : "landing");
+    window.addEventListener("hashchange", updateRoute);
+    return () => window.removeEventListener("hashchange", updateRoute);
+  }, []);
+
+  if (route === "landing") return <LandingPage />;
+  return <AuthorityConsole />;
+}
+
+function AuthorityConsole(): React.JSX.Element {
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null);
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
   const [paymentProvider, setPaymentProvider] = useState<PaymentProviderStatus | null>(null);

@@ -67,6 +67,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline-offset: 2px;
 }
 
+/* Landing page — intentionally self-contained so it does not affect the console theme. */
+.landing { position: relative; isolation: isolate; display: grid; min-height: 100svh; overflow: hidden; grid-template-rows: auto 1fr auto; padding: 20px; color: #f7fbff; background: #0c121b; font-family: Inter, Arial, Helvetica, sans-serif; }
+.landing-video, .landing-shade { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; }
+.landing-video { object-fit: cover; object-position: 55% center; filter: saturate(.78) contrast(1.06) brightness(.8); }
+.landing-shade { z-index: -1; background: rgba(4, 9, 16, .36); }
+.landing-skip-link { background: #f7fbff; color: #121821; }
+.landing-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(1180px, 100%); margin: 0 auto; padding: 12px 14px; overflow: hidden; border: 1px solid rgba(239, 247, 255, .3); border-radius: 8px; background: rgba(9, 17, 27, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 16px 40px rgba(0, 0, 0, .16); backdrop-filter: blur(16px) saturate(145%); -webkit-backdrop-filter: blur(16px) saturate(145%); }.landing-header::after { position: absolute; inset: 0; border: 1px solid rgba(205, 237, 255, .11); border-radius: inherit; content: ""; pointer-events: none; }
+.landing-brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; }.landing-brand > span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(255, 255, 255, .42); border-radius: 6px; background: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24); font-family: "SF Mono", Consolas, monospace; font-size: 13px; font-weight: 700; }.landing-brand strong { font-size: 15px; letter-spacing: 0; }.landing-header p { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; margin: 0; color: rgba(247, 251, 255, .88); font-size: 12px; font-weight: 650; }.landing-header p span { width: 7px; height: 7px; border-radius: 50%; background: #76e5b2; box-shadow: 0 0 0 3px rgba(118, 229, 178, .14); }
+.landing-content { position: relative; align-self: end; width: min(760px, 100%); margin: 0 auto; padding: 100px 0 64px 24px; }.landing-content::before { position: absolute; top: 106px; bottom: 67px; left: 0; width: 1px; background: rgba(225, 246, 255, .64); box-shadow: 0 0 18px rgba(172, 230, 255, .36); content: ""; }.landing-kicker { margin: 0 0 15px; color: #bfe9ff; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }.landing-content h1 { max-width: 720px; margin: 0; font-size: 82px; font-weight: 650; letter-spacing: 0; line-height: .94; text-shadow: 0 4px 24px rgba(0, 0, 0, .28); }.landing-claim { max-width: 600px; margin: 12px 0 0; color: #f7fbff; font-size: 34px; font-weight: 550; line-height: 1.08; }.landing-summary { max-width: 440px; margin: 24px 0 28px; color: rgba(247, 251, 255, .9); font-size: 17px; line-height: 1.5; }
+.landing-cta { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; min-height: 50px; padding: 0 16px 0 18px; overflow: hidden; border: 1px solid rgba(239, 247, 255, .52); border-radius: 7px; background: rgba(227, 246, 255, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 14px 32px rgba(0, 0, 0, .18); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; transition: border-color 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out; backdrop-filter: blur(14px) saturate(155%); -webkit-backdrop-filter: blur(14px) saturate(155%); }.landing-cta::after { position: absolute; inset: 0; border: 1px solid rgba(198, 236, 255, .13); border-radius: inherit; content: ""; pointer-events: none; }.landing-cta:hover { border-color: #fff; background: rgba(227, 246, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 18px 38px rgba(0, 0, 0, .24); }.landing-cta span { position: relative; z-index: 1; }.landing-cta span:last-child { font-family: "SF Mono", Consolas, monospace; font-size: 16px; }
+.landing-footer { display: flex; justify-content: space-between; gap: 20px; width: min(1180px, 100%); margin: 0 auto; color: rgba(247, 251, 255, .66); font-size: 12px; }
+
 .skip-link { position: fixed; z-index: 60; top: -50px; left: 16px; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: var(--r-sm); }
 .skip-link:focus { top: 16px; }
 
@@ -334,5 +346,26 @@ input, select, textarea { background: var(--surface-solid); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .landing-video { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; }
+}
+
+@media (max-width: 960px) {
+  .landing-content { padding-top: 80px; }
+  .landing-content::before { top: 85px; }
+  .landing-content h1 { font-size: 68px; }
+  .landing-claim { font-size: 29px; }
+}
+
+@media (max-width: 560px) {
+  .landing { padding: 14px; }
+  .landing-header { padding: 10px 11px; }
+  .landing-header p { display: none; }
+  .landing-content { align-self: center; padding: 72px 0 72px 17px; }
+  .landing-content::before { top: 77px; bottom: 76px; }
+  .landing-content h1 { font-size: 58px; line-height: .95; }
+  .landing-claim { margin-top: 10px; font-size: 27px; line-height: 1.1; }
+  .landing-summary { margin: 19px 0 24px; font-size: 16px; }
+  .landing-cta { width: 100%; }
+  .landing-footer { font-size: 11px; }
 }
