@@ -48,6 +48,7 @@
   --ease: cubic-bezier(.4, 0, .2, 1);
 
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   color: var(--ink);
   background: var(--page-base);
@@ -368,4 +369,68 @@ input, select, textarea { background: var(--surface-solid); }
   .landing-summary { margin: 19px 0 24px; font-size: 16px; }
   .landing-cta { width: 100%; }
   .landing-footer { font-size: 11px; }
+}
+
+/* Scroll Earth landing page. Page progress scrubs the pinned video sequence. */
+.scroll-earth { --se-canvas: #07131f; --se-ink: #f5f8fc; --se-copy: #d5e0ea; --se-muted: #9fb0c0; --se-accent: #34d399; --se-accent-hover: #6ee7b7; --se-border: rgba(210, 229, 245, .28); color: var(--se-ink); background: var(--se-canvas); font-family: var(--font-sans); }
+.scroll-earth-track { position: relative; height: 540svh; }
+.scroll-earth-pinned { position: sticky; top: 0; display: grid; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--se-canvas); }
+.scroll-earth-video, .scroll-earth-vignette, .scroll-earth-grain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scroll-earth-video { z-index: -4; object-fit: cover; object-position: 58% center; filter: saturate(.76) contrast(1.03) brightness(.92); transform: scale(1.012); }
+.scroll-earth-vignette { z-index: -3; background: linear-gradient(90deg, rgba(5, 15, 26, .88) 0%, rgba(5, 15, 26, .72) 30%, rgba(5, 15, 26, .26) 58%, rgba(5, 15, 26, .08) 78%, rgba(5, 15, 26, .2) 100%), linear-gradient(180deg, rgba(5, 15, 26, .32) 0%, transparent 34%, rgba(5, 15, 26, .55) 100%); }
+.scroll-earth-grain { z-index: -2; opacity: .045; background-image: repeating-linear-gradient(0deg, rgba(220, 235, 250, .16) 0 1px, transparent 1px 4px); mix-blend-mode: soft-light; pointer-events: none; }
+.scroll-earth-skip-link { background: #f5f8fc; color: #07131f; border: 0; }
+.scroll-earth-header { z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(1320px, calc(100% - 64px)); height: fit-content; margin: 28px auto 0; padding-bottom: 16px; border-bottom: 1px solid var(--se-border); }
+.scroll-earth-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-size: 16px; letter-spacing: -.025em; text-decoration: none; }
+.scroll-earth-brand > span { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(187, 244, 219, .76); border-radius: 7px; color: #03140c; background: #b9f7d4; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.scroll-earth-brand strong { font-weight: 650; }
+.scroll-earth-header p { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--se-copy); font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
+.scroll-earth-header p span { width: 7px; height: 7px; border-radius: 50%; background: var(--se-accent); box-shadow: 0 0 0 4px rgba(52, 211, 153, .14); }
+.scroll-earth-content { position: relative; z-index: 2; align-self: center; width: min(1320px, calc(100% - 64px)); min-height: 470px; margin: 0 auto; }
+.scroll-earth-scene { position: absolute; top: 50%; left: 0; width: min(660px, 57vw); margin: 0; padding: 0 0 2px 25px; border-left: 2px solid rgba(197, 224, 242, .34); transform: translateY(-43%) translateX(-20px); opacity: 0; pointer-events: none; transition: opacity 360ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1), border-color 280ms ease; }
+.scroll-earth-scene--active { border-left-color: var(--se-accent); transform: translateY(-50%) translateX(0); opacity: 1; pointer-events: auto; }
+.scroll-earth-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: #91e9c0; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.scroll-earth-kicker::before { width: 28px; height: 1px; background: currentColor; content: ""; }
+.scroll-earth-scene :is(h1, h2) { max-width: 640px; margin: 0; color: var(--se-ink); font-family: var(--font-sans); font-size: clamp(44px, 5vw, 74px); font-weight: 600; letter-spacing: -.052em; line-height: .98; text-wrap: balance; text-shadow: 0 5px 26px rgba(0, 0, 0, .28); }
+.scroll-earth-summary { max-width: 570px; margin: 23px 0 0; color: var(--se-copy); font-size: clamp(16px, 1.25vw, 18px); font-weight: 400; line-height: 1.62; text-wrap: pretty; }
+.scroll-earth-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 31px; }
+.scroll-earth-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 50px; padding: 0 14px 0 17px; border: 1px solid var(--se-border); border-radius: 8px; color: var(--se-ink); cursor: pointer; font-size: 14px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
+.scroll-earth-cta svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.scroll-earth-cta:hover { border-color: rgba(237, 247, 255, .76); background: rgba(12, 29, 44, .74); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.scroll-earth-cta--primary { border-color: var(--se-accent); background: var(--se-accent); color: #062116; box-shadow: 0 9px 26px rgba(52, 211, 153, .18); }
+.scroll-earth-cta--primary:hover { border-color: var(--se-accent-hover); background: var(--se-accent-hover); color: #041b11; }
+.scroll-earth-cta--secondary { background: rgba(5, 18, 31, .54); }
+.scroll-earth-actions--final { align-items: center; }
+.scroll-earth-tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; color: var(--se-muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .03em; list-style: none; }
+.scroll-earth-tags li { display: inline-flex; align-items: center; gap: 7px; }
+.scroll-earth-tags li::before { width: 4px; height: 4px; border-radius: 50%; background: var(--se-accent); content: ""; }
+.scroll-earth-route { position: absolute; z-index: 3; right: max(32px, calc((100vw - 1320px) / 2)); bottom: 82px; display: grid; gap: 11px; }
+.scroll-earth-route span { display: grid; grid-template-columns: 30px 25px; align-items: center; gap: 10px; color: rgba(218, 232, 245, .45); font-family: var(--font-mono); font-size: 10px; transition: color 220ms ease; }
+.scroll-earth-route i { width: 30px; height: 1px; background: currentColor; transition: width 220ms ease, background-color 220ms ease; }
+.scroll-earth-route--active { color: var(--se-accent) !important; }
+.scroll-earth-route--active i { width: 44px; background: var(--se-accent); }
+.scroll-earth-footer { z-index: 3; display: flex; justify-content: space-between; gap: 20px; width: min(1320px, calc(100% - 64px)); margin: auto auto 25px; padding-top: 16px; border-top: 1px solid var(--se-border); color: var(--se-copy); font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
+.scroll-earth a:focus-visible { outline-color: #d5fff0; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .scroll-earth-track { height: 470svh; }
+  .scroll-earth-video { object-position: 64% center; filter: saturate(.74) contrast(1.02) brightness(.9); }
+  .scroll-earth-vignette { background: linear-gradient(180deg, rgba(5, 15, 26, .24) 0%, rgba(5, 15, 26, .34) 42%, rgba(5, 15, 26, .74) 100%); }
+  .scroll-earth-header, .scroll-earth-content, .scroll-earth-footer { width: min(100% - 36px, 640px); }
+  .scroll-earth-header { margin-top: 19px; }
+  .scroll-earth-content { min-height: 510px; }
+  .scroll-earth-scene { width: min(100%, 540px); padding-left: 18px; transform: translateY(-45%) translateX(-14px); }
+  .scroll-earth-scene--active { transform: translateY(-50%) translateX(0); }
+  .scroll-earth-scene :is(h1, h2) { font-size: clamp(40px, 11vw, 58px); }
+  .scroll-earth-summary { max-width: 480px; margin-top: 18px; font-size: 15px; line-height: 1.58; }
+  .scroll-earth-actions { display: grid; width: min(100%, 340px); margin-top: 25px; }
+  .scroll-earth-cta { width: 100%; }
+  .scroll-earth-route { display: none; }
+  .scroll-earth-footer { margin-bottom: 18px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-earth-track { height: 100svh; }
+  .scroll-earth-scene { transition: none; }
+  .scroll-earth-video { filter: saturate(.74) contrast(1.02) brightness(.82); }
 }
