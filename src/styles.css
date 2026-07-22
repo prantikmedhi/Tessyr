@@ -48,6 +48,7 @@
   --ease: cubic-bezier(.4, 0, .2, 1);
 
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+  --font-sans: "IBM Plex Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   color: var(--ink);
   background: var(--page-base);
@@ -66,6 +67,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* Landing page — intentionally self-contained so it does not affect the console theme. */
+.landing { position: relative; isolation: isolate; display: grid; min-height: 100svh; overflow: hidden; grid-template-rows: auto 1fr auto; padding: 20px; color: #f7fbff; background: #0c121b; font-family: Inter, Arial, Helvetica, sans-serif; }
+.landing-video, .landing-shade { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; }
+.landing-video { object-fit: cover; object-position: 55% center; filter: saturate(.78) contrast(1.06) brightness(.8); }
+.landing-shade { z-index: -1; background: rgba(4, 9, 16, .36); }
+.landing-skip-link { background: #f7fbff; color: #121821; }
+.landing-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(1180px, 100%); margin: 0 auto; padding: 12px 14px; overflow: hidden; border: 1px solid rgba(239, 247, 255, .3); border-radius: 8px; background: rgba(9, 17, 27, .32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 16px 40px rgba(0, 0, 0, .16); backdrop-filter: blur(16px) saturate(145%); -webkit-backdrop-filter: blur(16px) saturate(145%); }.landing-header::after { position: absolute; inset: 0; border: 1px solid rgba(205, 237, 255, .11); border-radius: inherit; content: ""; pointer-events: none; }
+.landing-brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; }.landing-brand > span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(255, 255, 255, .42); border-radius: 6px; background: rgba(255, 255, 255, .13); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24); font-family: "SF Mono", Consolas, monospace; font-size: 13px; font-weight: 700; }.landing-brand strong { font-size: 15px; letter-spacing: 0; }.landing-header p { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; margin: 0; color: rgba(247, 251, 255, .88); font-size: 12px; font-weight: 650; }.landing-header p span { width: 7px; height: 7px; border-radius: 50%; background: #76e5b2; box-shadow: 0 0 0 3px rgba(118, 229, 178, .14); }
+.landing-content { position: relative; align-self: end; width: min(760px, 100%); margin: 0 auto; padding: 100px 0 64px 24px; }.landing-content::before { position: absolute; top: 106px; bottom: 67px; left: 0; width: 1px; background: rgba(225, 246, 255, .64); box-shadow: 0 0 18px rgba(172, 230, 255, .36); content: ""; }.landing-kicker { margin: 0 0 15px; color: #bfe9ff; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }.landing-content h1 { max-width: 720px; margin: 0; font-size: 82px; font-weight: 650; letter-spacing: 0; line-height: .94; text-shadow: 0 4px 24px rgba(0, 0, 0, .28); }.landing-claim { max-width: 600px; margin: 12px 0 0; color: #f7fbff; font-size: 34px; font-weight: 550; line-height: 1.08; }.landing-summary { max-width: 440px; margin: 24px 0 28px; color: rgba(247, 251, 255, .9); font-size: 17px; line-height: 1.5; }
+.landing-cta { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 36px; min-height: 50px; padding: 0 16px 0 18px; overflow: hidden; border: 1px solid rgba(239, 247, 255, .52); border-radius: 7px; background: rgba(227, 246, 255, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 14px 32px rgba(0, 0, 0, .18); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; transition: border-color 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out; backdrop-filter: blur(14px) saturate(155%); -webkit-backdrop-filter: blur(14px) saturate(155%); }.landing-cta::after { position: absolute; inset: 0; border: 1px solid rgba(198, 236, 255, .13); border-radius: inherit; content: ""; pointer-events: none; }.landing-cta:hover { border-color: #fff; background: rgba(227, 246, 255, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 18px 38px rgba(0, 0, 0, .24); }.landing-cta span { position: relative; z-index: 1; }.landing-cta span:last-child { font-family: "SF Mono", Consolas, monospace; font-size: 16px; }
+.landing-footer { display: flex; justify-content: space-between; gap: 20px; width: min(1180px, 100%); margin: 0 auto; color: rgba(247, 251, 255, .66); font-size: 12px; }
 
 .skip-link { position: fixed; z-index: 60; top: -50px; left: 16px; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: var(--r-sm); }
 .skip-link:focus { top: 16px; }
@@ -334,5 +347,90 @@ input, select, textarea { background: var(--surface-solid); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .landing-video { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; }
+}
+
+@media (max-width: 960px) {
+  .landing-content { padding-top: 80px; }
+  .landing-content::before { top: 85px; }
+  .landing-content h1 { font-size: 68px; }
+  .landing-claim { font-size: 29px; }
+}
+
+@media (max-width: 560px) {
+  .landing { padding: 14px; }
+  .landing-header { padding: 10px 11px; }
+  .landing-header p { display: none; }
+  .landing-content { align-self: center; padding: 72px 0 72px 17px; }
+  .landing-content::before { top: 77px; bottom: 76px; }
+  .landing-content h1 { font-size: 58px; line-height: .95; }
+  .landing-claim { margin-top: 10px; font-size: 27px; line-height: 1.1; }
+  .landing-summary { margin: 19px 0 24px; font-size: 16px; }
+  .landing-cta { width: 100%; }
+  .landing-footer { font-size: 11px; }
+}
+
+/* Scroll Earth landing page. Page progress scrubs the pinned video sequence. */
+.scroll-earth { --se-canvas: #07131f; --se-ink: #f5f8fc; --se-copy: #d5e0ea; --se-muted: #9fb0c0; --se-accent: #34d399; --se-accent-hover: #6ee7b7; --se-border: rgba(210, 229, 245, .28); color: var(--se-ink); background: var(--se-canvas); font-family: var(--font-sans); }
+.scroll-earth-track { position: relative; height: 540svh; }
+.scroll-earth-pinned { position: sticky; top: 0; display: grid; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--se-canvas); }
+.scroll-earth-video, .scroll-earth-vignette, .scroll-earth-grain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scroll-earth-video { z-index: -4; object-fit: cover; object-position: 58% center; filter: saturate(.76) contrast(1.03) brightness(.92); transform: scale(1.012); }
+.scroll-earth-vignette { z-index: -3; background: linear-gradient(90deg, rgba(5, 15, 26, .88) 0%, rgba(5, 15, 26, .72) 30%, rgba(5, 15, 26, .26) 58%, rgba(5, 15, 26, .08) 78%, rgba(5, 15, 26, .2) 100%), linear-gradient(180deg, rgba(5, 15, 26, .32) 0%, transparent 34%, rgba(5, 15, 26, .55) 100%); }
+.scroll-earth-grain { z-index: -2; opacity: .045; background-image: repeating-linear-gradient(0deg, rgba(220, 235, 250, .16) 0 1px, transparent 1px 4px); mix-blend-mode: soft-light; pointer-events: none; }
+.scroll-earth-skip-link { background: #f5f8fc; color: #07131f; border: 0; }
+.scroll-earth-header { z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(1320px, calc(100% - 64px)); height: fit-content; margin: 28px auto 0; padding-bottom: 16px; border-bottom: 1px solid var(--se-border); }
+.scroll-earth-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-size: 16px; letter-spacing: -.025em; text-decoration: none; }
+.scroll-earth-brand > span { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(187, 244, 219, .76); border-radius: 7px; color: #03140c; background: #b9f7d4; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.scroll-earth-brand strong { font-weight: 650; }
+.scroll-earth-header p { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--se-copy); font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
+.scroll-earth-header p span { width: 7px; height: 7px; border-radius: 50%; background: var(--se-accent); box-shadow: 0 0 0 4px rgba(52, 211, 153, .14); }
+.scroll-earth-content { position: relative; z-index: 2; align-self: center; width: min(1320px, calc(100% - 64px)); min-height: 470px; margin: 0 auto; }
+.scroll-earth-scene { position: absolute; top: 50%; left: 0; width: min(660px, 57vw); margin: 0; padding: 0 0 2px 25px; border-left: 2px solid rgba(197, 224, 242, .34); transform: translateY(-43%) translateX(-20px); opacity: 0; pointer-events: none; transition: opacity 360ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1), border-color 280ms ease; }
+.scroll-earth-scene--active { border-left-color: var(--se-accent); transform: translateY(-50%) translateX(0); opacity: 1; pointer-events: auto; }
+.scroll-earth-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: #91e9c0; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.scroll-earth-kicker::before { width: 28px; height: 1px; background: currentColor; content: ""; }
+.scroll-earth-scene :is(h1, h2) { max-width: 640px; margin: 0; color: var(--se-ink); font-family: var(--font-sans); font-size: clamp(44px, 5vw, 74px); font-weight: 600; letter-spacing: -.052em; line-height: .98; text-wrap: balance; text-shadow: 0 5px 26px rgba(0, 0, 0, .28); }
+.scroll-earth-summary { max-width: 570px; margin: 23px 0 0; color: var(--se-copy); font-size: clamp(16px, 1.25vw, 18px); font-weight: 400; line-height: 1.62; text-wrap: pretty; }
+.scroll-earth-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 31px; }
+.scroll-earth-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 50px; padding: 0 14px 0 17px; border: 1px solid var(--se-border); border-radius: 8px; color: var(--se-ink); cursor: pointer; font-size: 14px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease; }
+.scroll-earth-cta svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.scroll-earth-cta:hover { border-color: rgba(237, 247, 255, .76); background: rgba(12, 29, 44, .74); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.scroll-earth-cta--primary { border-color: var(--se-accent); background: var(--se-accent); color: #062116; box-shadow: 0 9px 26px rgba(52, 211, 153, .18); }
+.scroll-earth-cta--primary:hover { border-color: var(--se-accent-hover); background: var(--se-accent-hover); color: #041b11; }
+.scroll-earth-cta--secondary { background: rgba(5, 18, 31, .54); }
+.scroll-earth-actions--final { align-items: center; }
+.scroll-earth-tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 28px 0 0; color: var(--se-muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .03em; list-style: none; }
+.scroll-earth-tags li { display: inline-flex; align-items: center; gap: 7px; }
+.scroll-earth-tags li::before { width: 4px; height: 4px; border-radius: 50%; background: var(--se-accent); content: ""; }
+.scroll-earth-route { position: absolute; z-index: 3; right: max(32px, calc((100vw - 1320px) / 2)); bottom: 82px; display: grid; gap: 11px; }
+.scroll-earth-route span { display: grid; grid-template-columns: 30px 25px; align-items: center; gap: 10px; color: rgba(218, 232, 245, .45); font-family: var(--font-mono); font-size: 10px; transition: color 220ms ease; }
+.scroll-earth-route i { width: 30px; height: 1px; background: currentColor; transition: width 220ms ease, background-color 220ms ease; }
+.scroll-earth-route--active { color: var(--se-accent) !important; }
+.scroll-earth-route--active i { width: 44px; background: var(--se-accent); }
+.scroll-earth-footer { z-index: 3; display: flex; justify-content: space-between; gap: 20px; width: min(1320px, calc(100% - 64px)); margin: auto auto 25px; padding-top: 16px; border-top: 1px solid var(--se-border); color: var(--se-copy); font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .075em; text-transform: uppercase; }
+.scroll-earth a:focus-visible { outline-color: #d5fff0; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .scroll-earth-track { height: 470svh; }
+  .scroll-earth-video { object-position: 64% center; filter: saturate(.74) contrast(1.02) brightness(.9); }
+  .scroll-earth-vignette { background: linear-gradient(180deg, rgba(5, 15, 26, .24) 0%, rgba(5, 15, 26, .34) 42%, rgba(5, 15, 26, .74) 100%); }
+  .scroll-earth-header, .scroll-earth-content, .scroll-earth-footer { width: min(100% - 36px, 640px); }
+  .scroll-earth-header { margin-top: 19px; }
+  .scroll-earth-content { min-height: 510px; }
+  .scroll-earth-scene { width: min(100%, 540px); padding-left: 18px; transform: translateY(-45%) translateX(-14px); }
+  .scroll-earth-scene--active { transform: translateY(-50%) translateX(0); }
+  .scroll-earth-scene :is(h1, h2) { font-size: clamp(40px, 11vw, 58px); }
+  .scroll-earth-summary { max-width: 480px; margin-top: 18px; font-size: 15px; line-height: 1.58; }
+  .scroll-earth-actions { display: grid; width: min(100%, 340px); margin-top: 25px; }
+  .scroll-earth-cta { width: 100%; }
+  .scroll-earth-route { display: none; }
+  .scroll-earth-footer { margin-bottom: 18px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-earth-track { height: 100svh; }
+  .scroll-earth-scene { transition: none; }
+  .scroll-earth-video { filter: saturate(.74) contrast(1.02) brightness(.82); }
 }

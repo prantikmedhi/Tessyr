@@ -12,6 +12,8 @@ def main() -> None:
         page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
 
         page.goto("http://localhost:5173", wait_until="networkidle")
+        page.get_by_role("link", name="Open authority console").click()
+        page.get_by_role("heading", name="Keep agent actions inside their authority.").wait_for()
         for _ in range(7):
             page.keyboard.press("Tab")
         agent_access = page.get_by_role("button", name="Agent access")
